@@ -40,6 +40,22 @@ function mapReview(r) {
 
 async function init() {
   if (process.env.DATABASE_URL) {
+    try {
+      return await initPostgres();
+    } catch (err) {
+      // Safety net (added Nov 25, 2026): if Postgres is unreachable at
+      // startup — e.g. the free Render database expired — fall back to
+      // local SQLite instead of exiting, so the site stays up and
+      // bookings can still be taken (the email ding carries the details).
+      console.error("Postgres init failed, falling back to SQLite:", err && err.message ? err.message : err);
+      pool = null;
+      mode = null;
+    }
+  }
+  return initSqlite();
+}
+
+async function initPostgres() {
     const { Pool } = require("pg");
     pool = new Pool({
       connectionString: process.env.DATABASE_URL,
@@ -74,7 +90,10 @@ async function init() {
       key TEXT PRIMARY KEY,
       value TEXT NOT NULL
     )`);
-  } else {
+    return mode;
+}
+
+function initSqlite() {
     const { DatabaseSync } = require("node:sqlite");
     const file = process.env.SQLITE_PATH || path.join(__dirname, "data", "tc.db");
     fs.mkdirSync(path.dirname(file), { recursive: true });
@@ -108,7 +127,6 @@ async function init() {
       key TEXT PRIMARY KEY,
       value TEXT NOT NULL
     )`);
-  }
   return mode;
 }
 

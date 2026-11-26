@@ -92,26 +92,61 @@ app.post("/api/bookings", async (req, res) => {
     return res.status(400).json({ error: "Where it is, what needs done, your name, and a service are required." });
   }
   // Save FIRST. The ding is best-effort afterwards and never blocks this.
+  // Safety net (added Nov 25, 2026): if the save itself fails — e.g. the
+  // database expired mid-run — still send the ding with the booking
+  // details, so the job reaches the owner by email instead of vanishing.
   const dingReady = smtpConfigured() || gmailConfigured() || resendConfigured();
-  const saved = await db.createBooking({
-    ...booking,
-    dingStatus: dingReady ? "pending" : "not_configured",
-  });
+  let saved = null;
+  try {
+    saved = await db.createBooking({
+      ...booking,
+      dingStatus: dingReady ? "pending" : "not_configured",
+    });
+  } catch (err) {
+    console.error("Booking save failed:", err && err.message ? err.message : err);
+  }
   if (dingReady) {
-    setImmediate(async () => {
+    const dingBooking = saved || { ...booking, id: null, status: "new", dingStatus: "pending", createdAt: new Date().toISOString() };
+    const runDing = async () => {
+      let to = process.env.DING_TO || "";
       try {
-        const to = (await db.getSetting("ding_email")) || process.env.DING_TO || "";
-        const result = await sendDing({ to, booking: saved });
-        await db.updateBooking(saved.id, { dingStatus: result.status });
-      } catch (err) {
-        console.error("Ding background task failed:", err && err.message ? err.message : err);
+        to = (await db.getSetting("ding_email")) || to;
+      } catch (_) {
+        /* settings unreadable (database down) — use the env address */
+      }
+      const result = await sendDing({ to, booking: dingBooking });
+      if (saved) {
         try {
-          await db.updateBooking(saved.id, { dingStatus: "failed" });
+          await db.updateBooking(saved.id, { dingStatus: result.status });
         } catch (_) {
           /* booking itself is already saved; nothing else to do */
         }
       }
-    });
+      return result;
+    };
+    if (saved) {
+      setImmediate(() => {
+        runDing().catch(async (err) => {
+          console.error("Ding background task failed:", err && err.message ? err.message : err);
+          try {
+            await db.updateBooking(saved.id, { dingStatus: "failed" });
+          } catch (_) {
+            /* booking itself is already saved; nothing else to do */
+          }
+        });
+      });
+    } else {
+      // Nothing saved — the ding is the only copy, so wait for it.
+      try {
+        await runDing();
+      } catch (err) {
+        console.error("Ding failed after booking save failure:", err && err.message ? err.message : err);
+        return res.status(500).json({ error: "Could not save the booking. Try again." });
+      }
+      return res.status(201).json({ ...dingBooking, saved: false });
+    }
+  } else if (!saved) {
+    return res.status(500).json({ error: "Could not save the booking. Try again." });
   }
   res.status(201).json(saved);
 });
