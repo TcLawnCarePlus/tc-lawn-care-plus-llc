@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/styles.css?v=3">
+<link rel="stylesheet" href="/styles.css?v=4">
 </head>
 <body>
 <div class="side-mower left" aria-hidden="true"></div>
@@ -38,6 +38,25 @@
     <div class="cut-wrap"><h2>WE SERVICE THE 724 AREA</h2></div>
     <p class="hero-sub">AND SURROUNDING COUNTIES, ABOUT 15 MILES OUT!</p>
     <p class="hero-book">BOOK BELOW &mdash; A TEAM MEMBER WILL REACH OUT, USUALLY WITHIN THE HOUR!</p>
+  </section>
+
+  <section class="card inhouse-card" id="in-house-work">
+    <p class="inhouse-badge">NEW SERVICE</p>
+    <h2>Now Starting In-House Work!</h2>
+    <p class="inhouse-lead">Same hard-working crew — now inside too. Interior painting, paint prep, cleanouts, flooring, and small fixes for homes in the 724 area and surrounding counties, about 15 miles out.</p>
+    <img class="inhouse-ad" src="/images/tc-inhouse-ad.jpg" alt="TC Lawn Care Plus LLC now starting in-house work: painting, paint prep, drywall patching, wallpaper removal, trim and caulking, cleanouts, junk hauling, flooring, and small handyman fixes">
+    <ul class="inhouse-list">
+      <li>Interior Painting</li>
+      <li>Paint Prep &amp; Removal</li>
+      <li>Drywall Patching</li>
+      <li>Wallpaper Removal</li>
+      <li>Trim, Baseboards &amp; Caulking</li>
+      <li>Basement, Garage &amp; Attic Cleanouts</li>
+      <li>Junk Hauling</li>
+      <li>Laminate &amp; Vinyl Flooring</li>
+      <li>Small Handyman Fixes</li>
+    </ul>
+    <a class="btn inhouse-book" href="#booking">Book In-House Work</a>
   </section>
 
   <section class="card featured">
@@ -170,12 +189,25 @@
       <label>What service do you need?
         <select name="service" required>
           <option value="" selected>Choose a service</option>
-          <option>Lawn Mowing</option>
-          <option>Landscaping</option>
-          <option>Mulching</option>
-          <option>Hedge Trimming</option>
-          <option>Tree &amp; Stump Removal</option>
-          <option>Seasonal Clean-Ups</option>
+          <optgroup label="Yard Work">
+            <option>Lawn Mowing</option>
+            <option>Landscaping</option>
+            <option>Mulching</option>
+            <option>Hedge Trimming</option>
+            <option>Tree &amp; Stump Removal</option>
+            <option>Seasonal Clean-Ups</option>
+          </optgroup>
+          <optgroup label="In-House Work">
+            <option>Interior Painting</option>
+            <option>Paint Prep &amp; Removal</option>
+            <option>Drywall Patching</option>
+            <option>Wallpaper Removal</option>
+            <option>Trim, Baseboards &amp; Caulking</option>
+            <option>Basement, Garage &amp; Attic Cleanouts</option>
+            <option>Junk Hauling</option>
+            <option>Laminate &amp; Vinyl Flooring</option>
+            <option>Small Handyman Fixes</option>
+          </optgroup>
           <option>Something else (describe below)</option>
         </select>
       </label>
