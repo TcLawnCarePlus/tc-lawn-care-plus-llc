@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>TC Lawn Care Plus LLC</title>
+<meta name="theme-color" content="#0d3b20">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;background:#0d3b20;color:#fff;min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:28px 18px 40px}
+  .logo{width:150px;height:150px;object-fit:cover;border-radius:28px;border:3px solid #d4af37;box-shadow:0 8px 30px rgba(0,0,0,.45)}
+  h1{font-size:26px;margin:18px 0 4px;text-align:center}
+  .motto{color:#b7e4a8;font-style:italic;text-align:center;margin-bottom:6px}
+  .area{text-align:center;color:#d9f2cf;font-size:14px;margin-bottom:26px}
+  .btn{display:flex;align-items:center;gap:14px;width:100%;max-width:420px;padding:18px 20px;margin:8px 0;border-radius:16px;text-decoration:none;font-size:19px;font-weight:700;color:#0d3b20;background:#8ee06a;box-shadow:0 6px 18px rgba(0,0,0,.35)}
+  .btn.fb{background:#fff;color:#1877f2}
+  .btn.book{background:#d4af37;color:#0d3b20}
+  .btn .sub{display:block;font-size:13px;font-weight:500;opacity:.75}
+  .icon{font-size:28px;line-height:1}
+  .foot{margin-top:26px;font-size:13px;color:#b7e4a8;text-align:center}
+</style>
+</head>
+<body>
+  <img class="logo" src="icon-512.png" alt="TC Lawn Care Plus LLC">
+  <h1>TC Lawn Care Plus LLC</h1>
+  <div class="motto">“Where the grass will grow is where we will mow.”</div>
+  <div class="area">We service the 724 area and surrounding counties, about 15 miles out.</div>
+
+  <a class="btn" href="./"><span class="icon">🌿</span><span>TC Website<span class="sub">Services, past jobs &amp; booking</span></span></a>
+  <a class="btn fb" href="https://www.facebook.com/profile.php?id=61596236527857"><span class="icon">📘</span><span>TC Facebook Page<span class="sub">Posts, reels &amp; reviews</span></span></a>
+  <a class="btn book" href="./#booking"><span class="icon">📅</span><span>Book a Job<span class="sub">A team member reaches out, usually within the hour</span></span></a>
+
+  <div class="foot">Tip: add this page to your home screen and it works like an app.</div>
+<script>
+  if ('serviceWorker' in navigator) { navigator.serviceWorker.register('sw.js'); }
+</script>
+</body>
+</html>
