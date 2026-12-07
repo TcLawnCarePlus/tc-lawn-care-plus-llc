@@ -235,3 +235,10 @@ figcaption { text-align: center; padding: 8px 4px 4px; font-weight: 600; }
 .job-card .btn { display: inline-block; text-decoration: none; margin-top: 6px; }
 .sticky-book { position: fixed; left: 50%; transform: translateX(-50%); bottom: 14px; z-index: 60; background: var(--gold); color: #111; font-weight: 900; padding: 14px 26px; border-radius: 999px; text-decoration: none; box-shadow: 0 10px 26px rgba(0,0,0,.55); border: 3px solid var(--lime); }
 @media (max-width: 700px) { .job-cards { grid-template-columns: 1fr; } }
+
+/* App download section at the bottom of the page */
+.app-download { margin-top: 1.5rem; padding: 1.25rem 1rem; border: 2px solid #c9a227; border-radius: 12px; background: rgba(0,0,0,0.35); }
+.app-download h3 { margin: 0 0 0.5rem; color: #c9a227; }
+.app-download p { margin: 0.5rem 0; }
+.app-download-btn { display: inline-block; margin: 0.5rem 0.5rem 0.5rem 0; }
+.app-download-note { font-size: 0.9em; opacity: 0.85; }
